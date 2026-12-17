@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سنديك OS — استمارة طلب تفعيل نظام العمارة</title>
+<style>
+  :root {
+    --metal-bg: linear-gradient(145deg, #e6e9ef, #cfd5df);
+    --card-bg: linear-gradient(180deg, #f8f9fb 0%, #e4e8f0 100%);
+    --border-metal: #9aa3b2;
+    --primary: #1d4ed8;
+    --text: #1e293b;
+  }
+  * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+  body { margin: 0; padding: 16px; background: #2c3440; color: var(--text); }
+  .container {
+    max-width: 720px; margin: 0 auto; background: var(--card-bg);
+    border: 2px solid var(--border-metal); border-radius: 16px;
+    padding: 24px; box-shadow: 0 12px 30px rgba(0,0,0,0.4), inset 0 1px 0 #fff;
+  }
+  .header {
+    text-align: center; padding-bottom: 16px; margin-bottom: 20px;
+    border-bottom: 2px solid #cbd5e1;
+  }
+  .header h1 { margin: 0 0 6px; font-size: 1.6rem; color: #0f172a; }
+  .badge {
+    display: inline-block; background: #1e293b; color: #f8fafc;
+    padding: 4px 12px; border-radius: 20px; font-size: 0.85rem;
+  }
+  fieldset {
+    border: 1.5px solid #b0b8c5; border-radius: 12px; padding: 16px;
+    margin-bottom: 18px; background: rgba(255,255,255,0.65);
+  }
+  legend {
+    font-weight: bold; padding: 4px 12px; background: var(--metal-bg);
+    border: 1px solid var(--border-metal); border-radius: 8px; color: #0f172a;
+  }
+  label { display: block; margin: 12px 0 6px; font-weight: 600; font-size: 0.95rem; }
+  input[type="text"], input[type="email"], input[type="number"], input[type="tel"], select, textarea {
+    width: 100%; padding: 12px; border: 1.5px solid #94a3b8; border-radius: 8px;
+    font-size: 1rem; background: #fff;
+  }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 600px) { .row { grid-template-columns: 1fr; } }
+  .checks { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+  .checks label { margin: 0; font-weight: normal; display: flex; align-items: center; gap: 6px; background: #f1f5f9; padding: 8px 12px; border-radius: 8px; border: 1px solid #cbd5e1; }
+  input[type="file"] { padding: 10px; background: #f8fafc; border: 1.5px dashed #64748b; border-radius: 8px; width: 100%; }
+  .btn-submit {
+    width: 100%; padding: 16px; font-size: 1.15rem; font-weight: bold; color: #fff;
+    background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
+    border: none; border-radius: 12px; cursor: pointer;
+    box-shadow: 0 4px 0 #1e3a8a, 0 8px 16px rgba(29,78,216,0.3);
+  }
+  .btn-submit:active { transform: translateY(2px); box-shadow: 0 2px 0 #1e3a8a; }
+  .note { font-size: 0.85rem; color: #475569; margin-top: 12px; text-align: center; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>🏢 سنديك OS — طلب تفعيل حساب عمارة</h1>
+    <span class="badge">متوافق مع القانون المغربي 18.00 والمرسوم 2.23.700</span>
+  </div>
+
+  <form action="https://formsubmit.co" method="POST" enctype="multipart/form-data">
+    <input type="hidden" name="_subject" value="طلب جديد لتفعيل نظام سنديك OS">
+    <input type="hidden" name="_template" value="table">
+
+    <fieldset>
+      <legend>1. الهوية القانونية للعمارة</legend>
+      <label>اسم الإقامة / العمارة *</label>
+      <input type="text" name="اسم_العمارة" required placeholder="مثال: إقامة الأمل">
+      <label>العنوان الكامل والمدينة *</label>
+      <input type="text" name="العنوان_والمدينة" required placeholder="الحي، الشارع، المدينة">
+      <div class="row">
+        <div>
+          <label>تاريخ آخر جمع عام</label>
+          <input type="text" name="تاريخ_الجمع_العام" placeholder="يوم / شهر / سنة">
+        </div>
+        <div>
+          <label>رقم الحساب البنكي للاتحاد (RIB - اختياري)</label>
+          <input type="text" name="الحساب_البنكي_RIB" placeholder="24 رقماً">
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>2. بيانات السانديك (المسؤول)</legend>
+      <div class="row">
+        <div>
+          <label>الاسم الكامل للسانديك *</label>
+          <input type="text" name="اسم_السانديك" required>
+        </div>
+        <div>
+          <label>صفة التسيير *</label>
+          <select name="صفة_التسيير">
+            <option value="سانديك تطوعي (مجاني)">سانديك تطوعي (مجاني)</option>
+            <option value="سانديك بأجر / شركة">سانديك بأجر / شركة</option>
+          </select>
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <label>البريد الإلكتروني لتسجيل الدخول *</label>
+          <input type="email" name="بريد_السانديك" required placeholder="example@mail.com">
+        </div>
+        <div>
+          <label>رقم الهاتف / واتساب *</label>
+          <input type="tel" name="هاتف_السانديك" required placeholder="06XXXXXXXX">
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>3. الهيكلة المعمارية والمرآب</legend>
+      <div class="row">
+        <div>
+          <label>عدد الطوابق *</label>
+          <input type="text" name="عدد_الطوابق" required value="طابق أرضي + 5 طوابق">
+        </div>
+        <div>
+          <label>إجمالي عدد الشقق / المحلات *</label>
+          <input type="number" name="عدد_الشقق" required placeholder="مثال: 50">
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <label>مستويات المرآب تحت الأرضي</label>
+          <select name="المرآب">
+            <option value="مستويان (-1 و -2)">مستويان (-1 و -2)</option>
+            <option value="مستوى واحد (-1)">مستوى واحد (-1)</option>
+            <option value="لا يوجد">لا يوجد</option>
+          </select>
+        </div>
+        <div>
+          <label>عدد أماكن الوقوف في المرآب</label>
+          <input type="number" name="عدد_أماكن_المرآب" placeholder="مثال: 45">
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>4. المرافق المشتركة والأمن</legend>
+      <div class="row">
+        <div>
+          <label>عدد المصاعد</label>
+          <input type="number" name="عدد_المصاعد" value="1">
+        </div>
+        <div>
+          <label>المسبح المشترك</label>
+          <select name="المسبح_المشترك">
+            <option value="نعم - مع بطاقات دخول QR">نعم - مع بطاقات دخول QR</option>
+            <option value="لا يوجد">لا يوجد</option>
+          </select>
+        </div>
+      </div>
+      <label>كاميرات المراقبة المتوفرة:</label>
+      <div class="checks">
+        <label><input type="checkbox" name="الكاميرات" value="المدخل الرئيسي"> المدخل الرئيسي</label>
+        <label><input type="checkbox" name="الكاميرات" value="المرآب -1"> المرآب -1</label>
+        <label><input type="checkbox" name="الكاميرات" value="المرآب -2"> المرآب -2</label>
+        <label><input type="checkbox" name="الكاميرات" value="المسبح"> المسبح</label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>5. المالية والطاقم (بالدرهم المغربي)</legend>
+      <div class="row">
+        <div>
+          <label>طريقة احتساب المساهمة الشهرية</label>
+          <select name="طريقة_الاحتساب">
+            <option value="حسب الأنصبة (Tantièmes / المساحة)">حسب الأنصبة (Tantièmes / المساحة)</option>
+            <option value="مبلغ شهري موحد لجميع الشقق">مبلغ شهري موحد لجميع الشقق</option>
+          </select>
+        </div>
+        <div>
+          <label>نسبة صندوق الطوارئ (%)</label>
+          <input type="number" name="نسبة_صندوق_الطوارئ" value="5">
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <label>اسم الحارس وأجره الشهري (درهم)</label>
+          <input type="text" name="بيانات_الحارس" placeholder="الاسم — الأجر بالدرهم">
+        </div>
+        <div>
+          <label>اسم عاملة النظافة وأجرها (درهم)</label>
+          <input type="text" name="بيانات_المنظفة" placeholder="الاسم — الأجر بالدرهم">
+        </div>
+      </div>
+      <label>أتعاب السانديك الشهرية (إن وجدت - بالدرهم)</label>
+      <input type="number" name="أتعاب_السانديك" value="0">
+    </fieldset>
+
+    <fieldset>
+      <legend>6. المرفقات (المخططات ولائحة الملاك)</legend>
+      <label>ارفع بلان العمارة، القانون الداخلي، أو لائحة الملاك (PDF / صور / Excel):</label>
+      <input type="file" name="attachment" multiple accept=".pdf,.png,.jpg,.jpeg,.xlsx,.xls,.csv">
+    </fieldset>
+
+    <button type="submit" class="btn-submit">📤 إرسال الاستمارة إلى المطور</button>
+    <p class="note">تُرسل جميع البيانات والمرفقات مشفرة مباشرة إلى البريد الإلكتروني للمطور لتهيئة حساب العمارة.</p>
+  </form>
+</div>
+</body>
+</html>
